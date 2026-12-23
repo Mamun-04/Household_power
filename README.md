@@ -28,7 +28,7 @@ Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/dataset
 - Parsed `Date` and `Time` into a combined `Datetime` column.
 - Converted `?` to NaN and ensured all columns were numeric.
 - Removed rows with missing values.
-- Resampled from minute-level to hourly frequency using `.resample('H').mean()`.
+- Resampled from minute-level to hourly frequency using `.resample('h').mean()`.
 - Created lag features and shifted target for machine learning forecasting.
 
 ---
@@ -44,29 +44,15 @@ Modeling Approaches:
   - RMSE: `0.543`
 - Feature Importance visualized with a bar chart.
 
-2. Use of prophet
-- Forecasted next 24 hours based only on `Global_active_power`.
-- Automatically modeled:
-  - Trend
-  - Daily seasonality
- 
-  
+2. Prophet
+- Fitted on the training period only, using `Global_active_power`.
+- Forecasts the whole test period, modelling trend and seasonality.
 
-
- 
-Model Performance Comparison:
-
-| Model           | MAE     | RMSE    |
-|------------------|----------|----------|
-| Random Forest     | 0.3923   | 0.5428   |
-| Prophet           | 0.3702   | 0.4868   |
-
-Prophet outperformed Random Forest slightly in RMSE and is better at seasonality analysis
-
+Random Forest test results: MAE 0.392, RMSE 0.543 (kW). It forecasts one hour ahead using the latest readings, so it is not directly comparable with Prophet's long-range forecast. Run the notebook for Prophet's test errors.
 
 We were able to plot:
 
-- Actual vs Predicted power usage over 24 hours for both models
+- Actual vs Predicted power usage for the test period
 - Feature correlation heatmap
 - Feature importance (Random Forest)
 - Prophet’s component plots (trend, daily cycles)
